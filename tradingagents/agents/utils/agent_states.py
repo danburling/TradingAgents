@@ -1,12 +1,6 @@
-from typing import Annotated, Sequence
-from datetime import date, timedelta, datetime
-from typing_extensions import TypedDict, Optional
-# v2 fork (Chunk 9 S2): import aliased to ChatAnthropic. v2 is Claude-only per Framework Architecture.
-# Original upstream line: from langchain_openai import ChatOpenAI
-from langchain_anthropic import ChatAnthropic as ChatOpenAI
-from tradingagents.agents import *
-from langgraph.prebuilt import ToolNode
-from langgraph.graph import END, StateGraph, START, MessagesState
+from typing import Annotated
+from typing_extensions import TypedDict
+from langgraph.graph import MessagesState
 
 
 # Researcher team state

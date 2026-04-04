@@ -1,14 +1,12 @@
 # TradingAgents/graph/signal_processing.py
 
-# v2 fork (Chunk 9 S2): import aliased to ChatAnthropic. v2 is Claude-only per Framework Architecture.
-# Original upstream line: from langchain_openai import ChatOpenAI
-from langchain_anthropic import ChatAnthropic as ChatOpenAI
+from typing import Any
 
 
 class SignalProcessor:
     """Processes trading signals to extract actionable decisions."""
 
-    def __init__(self, quick_thinking_llm: ChatOpenAI):
+    def __init__(self, quick_thinking_llm: Any):
         """Initialize with an LLM for processing."""
         self.quick_thinking_llm = quick_thinking_llm
 
