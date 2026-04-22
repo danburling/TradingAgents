@@ -1,7 +1,11 @@
 import os
 from typing import Any, Optional
 
-from langchain_openai import ChatOpenAI
+# v2 fork (Chunk 9 S2): import aliased to ChatAnthropic; file kept for factory.py import compatibility only.
+# Original upstream line: from langchain_openai import ChatOpenAI
+# v2 never instantiates OpenAIClient — LLMFactory (Chunk 9 S4) is the Claude-only replacement.
+# Constructor kwargs passed here (use_responses_api, etc.) will fail on ChatAnthropic — intentional loud failure.
+from langchain_anthropic import ChatAnthropic as ChatOpenAI
 
 from .base_client import BaseLLMClient, normalize_content
 from .validators import validate_model

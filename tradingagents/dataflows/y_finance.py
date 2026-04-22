@@ -1,7 +1,14 @@
 from typing import Annotated
 from datetime import datetime
 from dateutil.relativedelta import relativedelta
-import yfinance as yf
+# v2 fork (Chunk 9 S2): yfinance replaced by NotImplementedError stub.
+# Full Tiingo adapter lands at Chunk 17+ per D-chunk9-1 dataflows shim.
+class _YFStub:
+    def __getattr__(self, name):
+        raise NotImplementedError(
+            f"yfinance is stubbed in v2 fork (Chunk 9 S2); Tiingo adapter lands at Chunk 17+. Called: yf.{name}"
+        )
+yf = _YFStub()
 import os
 from .stockstats_utils import StockstatsUtils, _clean_dataframe, yf_retry, load_ohlcv, filter_financials_by_date
 

@@ -1,6 +1,9 @@
 from typing import Any, Optional
 
-from langchain_google_genai import ChatGoogleGenerativeAI
+# v2 fork (Chunk 9 S2): import aliased to ChatAnthropic; file kept for factory.py import compatibility only.
+# Original upstream line: from langchain_google_genai import ChatGoogleGenerativeAI
+# v2 never instantiates GoogleClient — LLMFactory (Chunk 9 S4) is the Claude-only replacement.
+from langchain_anthropic import ChatAnthropic as ChatGoogleGenerativeAI
 
 from .base_client import BaseLLMClient, normalize_content
 from .validators import validate_model

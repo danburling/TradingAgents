@@ -1,7 +1,9 @@
 # TradingAgents/graph/reflection.py
 
 from typing import Dict, Any
-from langchain_openai import ChatOpenAI
+# v2 fork (Chunk 9 S2): import aliased to ChatAnthropic. v2 is Claude-only per Framework Architecture.
+# Original upstream line: from langchain_openai import ChatOpenAI
+from langchain_anthropic import ChatAnthropic as ChatOpenAI
 
 
 class Reflector:

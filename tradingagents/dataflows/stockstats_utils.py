@@ -2,8 +2,18 @@ import time
 import logging
 
 import pandas as pd
-import yfinance as yf
-from yfinance.exceptions import YFRateLimitError
+# v2 fork (Chunk 9 S2): yfinance replaced by NotImplementedError stub.
+# Full Tiingo + FRED adapter lands at Chunk 17+ per D-chunk9-1 dataflows shim.
+# Any runtime call to yf.* or YFRateLimitError raises loudly so we don't accidentally hit yfinance in v2.
+class _YFStub:
+    def __getattr__(self, name):
+        raise NotImplementedError(
+            f"yfinance is stubbed in v2 fork (Chunk 9 S2); Tiingo adapter lands at Chunk 17+. Called: yf.{name}"
+        )
+yf = _YFStub()
+class YFRateLimitError(Exception):
+    """v2 fork stub — retained for except-clause compatibility; never raised by the yf stub."""
+    pass
 from stockstats import wrap
 from typing import Annotated
 import os

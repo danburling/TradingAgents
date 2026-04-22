@@ -1,6 +1,13 @@
 """yfinance-based news data fetching functions."""
 
-import yfinance as yf
+# v2 fork (Chunk 9 S2): yfinance replaced by NotImplementedError stub.
+# Full Tiingo News adapter lands at Chunk 17+ per D-chunk9-1 dataflows shim.
+class _YFStub:
+    def __getattr__(self, name):
+        raise NotImplementedError(
+            f"yfinance is stubbed in v2 fork (Chunk 9 S2); Tiingo News adapter lands at Chunk 17+. Called: yf.{name}"
+        )
+yf = _YFStub()
 from datetime import datetime
 from dateutil.relativedelta import relativedelta
 
